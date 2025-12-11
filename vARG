@@ -1,0 +1,142 @@
+public class Arbol {
+     public Nodo raiz; 
+    public Arbol(){
+        raiz = null;
+    }
+    public void insertar(int x){
+        raiz = insertar(raiz, x);
+    }
+    public Nodo insertar(Nodo p, int x){
+        if(p == null) return new Nodo(x);
+        if(x < p.elem) p.izq = insertar(p.izq, x);
+        else p.der = insertar(p.der, x);
+        return p;
+    }
+    public void inOrden(){
+        inOrden(raiz);
+        System.out.println("");
+    }
+    private void inOrden(Nodo p){
+        if(p == null) return;
+        inOrden(p.izq);
+        System.out.print(p.elem + ",");
+        inOrden(p.der);
+    }
+    public boolean existe(int x){
+        return existe(raiz, x);
+    }
+    private boolean existe(Nodo p, int x){
+        if(p == null) return false;
+        if(p.elem == x) return true;
+        return (x< p.elem)? existe(p.izq, x): existe(p.der,x);
+    }
+    // ---------------- SUMA ----------------
+    public int suma() {
+        return suma(raiz);
+    }
+
+    private int suma(Nodo p) {
+        if (p == null) return 0;
+        return p.elem + suma(p.izq) + suma(p.der);
+    }
+
+    // ---------------- CONTAR ----------------
+    public int contar() {
+        return contar(raiz);
+    }
+    private int contar(Nodo p) {
+        if (p == null) return 0;
+        return 1 + contar(p.izq) + contar(p.der);
+    }
+    // ---------------- SUMA MAYORES QUE X ----------------
+    public int sumaMQ(int x) {
+        return sumaMQ(raiz, x);
+    }
+    private int sumaMQ(Nodo p, int x) {
+        if (p == null) return 0;
+        int s = (p.elem > x) ? p.elem : 0;
+        return s + sumaMQ(p.izq, x) + sumaMQ(p.der, x);
+    }
+    // ---------------- MENOR ELEMENTO ----------------
+    public int menor() {
+        Nodo p = raiz;
+        if (p == null) return 0;
+        while (p.izq != null) p = p.izq;
+        return p.elem;
+    }
+    // ---------------- ELIMINAR ----------------
+    public void eliminar(int x) {
+        raiz = eliminar(raiz, x);
+    }
+
+    private Nodo eliminar(Nodo p, int x) {
+        if (p == null) return null;
+
+        if (x < p.elem) p.izq = eliminar(p.izq, x);
+        else if (x > p.elem) p.der = eliminar(p.der, x);
+        else return eliminarNodo(p);
+
+        return p;
+    }
+
+    private Nodo eliminarNodo(Nodo p) {
+        if (p.izq == null && p.der == null) return null;
+        if (p.izq == null) return p.der;
+        if (p.der == null) return p.izq;
+
+        // Caso 3: reemplazar con el mayor del subárbol izquierdo
+        Nodo q = p.izq;
+        while (q.der != null) q = q.der;
+        p.elem = q.elem;
+        p.izq = eliminar(p.izq, p.elem);
+        return p;
+    }
+    // ---------------- ELIMINAR MENOR ----------------
+    public void eliminarMenor() {
+        int m = menor();
+        eliminar(m);
+    }
+
+    // ---------------- ELIMINAR HOJAS ----------------
+    public void eliminarHoja() {
+        raiz = eliminarHoja(raiz);
+    }
+
+    private Nodo eliminarHoja(Nodo p) {
+        if (p == null) return null;
+        if (p.izq == null && p.der == null) return null;
+        p.izq = eliminarHoja(p.izq);
+        p.der = eliminarHoja(p.der);
+        return p;
+    }
+
+    // ---------------- ELIMINAR MENORES A X ----------------
+    public void eliminarMA(int x) {
+        raiz = eliminarMA(raiz, x);
+    }
+
+    private Nodo eliminarMA(Nodo p, int x) {
+        if (p == null) return null;
+
+        p.izq = eliminarMA(p.izq, x);
+        p.der = eliminarMA(p.der, x);
+
+        if (p.elem < x) return eliminarNodo(p);
+
+        return p;
+    }
+    // ---------------- ELIMINAR PARES ----------------
+    public void eliminarPar() {
+        raiz = eliminarPar(raiz);
+    }
+    private Nodo eliminarPar(Nodo p) {
+        if (p == null) return null;
+
+        p.izq = eliminarPar(p.izq);
+        p.der = eliminarPar(p.der);
+
+        if (p.elem % 2 == 0) return eliminarNodo(p);
+
+        return p;
+    } 
+}
