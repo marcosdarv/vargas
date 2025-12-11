@@ -140,3 +140,75 @@ public class Arbol {
         return p;
     } 
 }
+
+//---------------------------------  listas
+public Arbol[] lista;
+
+    public ListaABB(int n) {
+        lista = new Arbol[n];
+        for (int i = 0; i < n; i++) lista[i] = new Arbol();
+    }
+
+    // 1. Insertar en un árbol específico
+    public void insertar(int idx, int x) {
+        lista[idx].insertar(x);
+    }
+
+    // 2. Mostrar todos los árboles en inOrden
+    public void mostrar() {
+        for (Arbol a : lista) a.inOrden();
+    }
+
+    // 3. Sumar elementos de todos los árboles
+    public int sumaTotal() {
+        int total = 0;
+        for (Arbol a : lista) total += a.suma();
+        return total;
+    }
+
+    // 4. Encontrar el mayor elemento entre todos los árboles
+    public int mayor() {
+        int m = Integer.MIN_VALUE;
+        for (Arbol a : lista) {
+            Nodo p = a.raiz;
+            if (p == null) continue;
+            while (p.der != null) p = p.der; // máximo de cada ABB
+            if (p.elem > m) m = p.elem;
+        }
+        return m;
+    }
+
+    // 5. Sumar elementos menores que X en todos los árboles
+    public int sumaMenores(int x) {
+        int total = 0;
+        for (Arbol a : lista) total += sumaMenores(a.raiz, x);
+        return total;
+    }
+
+    private int sumaMenores(Nodo p, int x) {
+        if (p == null) return 0;
+        int s = (p.elem < x) ? p.elem : 0;
+        return s + sumaMenores(p.izq, x) + sumaMenores(p.der, x);
+    }
+ListaABB lista = new ListaABB(5);
+
+        // Insertamos elementos en cada árbol
+        lista.insertar(0, 10);
+        lista.insertar(0, 5);
+        lista.insertar(1, 20);
+        lista.insertar(1, 15);
+        lista.insertar(2, 7);
+        lista.insertar(3, 30);
+        lista.insertar(4, 25);
+
+         System.out.println("Mostrar ABBs:");
+        lista.mostrar();
+
+        // 2. Suma total de todos los elementos
+        System.out.println("Suma total: " + lista.sumaTotal());
+
+        // 3. Mayor elemento global
+        System.out.println("Mayor elemento: " + lista.mayor());
+
+        // 4. Suma de elementos menores que 7
+        System.out.println("Suma menores que 7: " + lista.sumaMenores(7));
